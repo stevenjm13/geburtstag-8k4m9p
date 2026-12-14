@@ -1,890 +1,704 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Alles Gute zum Geburtstag</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Alles Gute zum Geburtstag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e0e10;
+      --paper-black: #161619;
+      --paper-pocket: #131316;
+      --flap-inside: #0f172a;
+      --gold: #d4af37;
+      --gold-soft: #c5a45c;
+      --gold-line: rgba(212, 175, 55, 0.42);
+      --ink-gold: #f3e5c0;
+      --seal-blue: #153e90;
+      --seal-blue-dark: #0b2254;
+      --seal-blue-light: #3b6fd8;
+    }
 
-    <!-- Edle klassische Schriftarten mit voller deutscher Umlaut-Unterstützung -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <style>
-        :root {
-            --bg-obsidian: #0f0f12;
-            --paper-charcoal: #161618;
-            --paper-charcoal-deep: #121214;
-            --lining-royal: #0d1629;
-            --gold-bright: #e5c97b;
-            --gold-primary: #d4af37;
-            --gold-champagne: #e2c275;
-            --gold-muted: #9c823c;
-            --gold-line: rgba(212, 175, 55, 0.22);
-            --wax-blue-base: #153673;
-            --wax-blue-light: #2353ab;
-            --wax-blue-dark: #0a1b3d;
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 42%, #1d1d22 0%, #0b0b0d 100%);
+      color: var(--ink-gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+    /* Subtle ambient glow behind envelope */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100dvh;
-            width: 100%;
-            background-color: var(--bg-obsidian);
-            color: var(--gold-bright);
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            overflow-x: hidden;
-        }
+    .envelope-wrapper {
+      position: relative;
+      width: min(90vw, 430px);
+      aspect-ratio: 1.46 / 1;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
 
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background-image: radial-gradient(circle at 50% 42%, #1d1d22 0%, #111114 70%, #09090b 100%);
-        }
+    .envelope-wrapper:not(.opened):hover {
+      transform: translateY(-3px);
+    }
 
-        /* Subtile schwarze Baumwollpapier-Struktur */
-        .cotton-texture {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.48;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
-        }
+    .envelope-wrapper.fade-out {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      pointer-events: none;
+    }
 
-        /* =========================================================================
-           BÜHNE 1: SCHWARZ-GOLDENER UMSCHLAG & BLAUES DRACHEN-WACHSSIEGEL
-           ========================================================================= */
-        .stage {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 520px;
-            padding: 24px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.65s ease;
-        }
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--paper-black);
+      border-radius: 4px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
 
-        .envelope-perspective {
-            width: 100%;
-            max-width: 450px;
-            aspect-ratio: 1.52 / 1;
-            perspective: 1400px;
-            position: relative;
-        }
+    /* Inner dark back wall */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0d0d10 0%, #151518 100%);
+      border-radius: 4px;
+      z-index: 1;
+    }
 
-        .envelope {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 3px;
-            box-shadow:
-                0 28px 65px -12px rgba(0, 0, 0, 0.9),
-                0 0 36px -10px rgba(212, 175, 55, 0.14);
-            transform-style: preserve-3d;
-            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
-        }
+    /* Preview card inside envelope (completely hidden until opened) */
+    .letter-peek {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 8%;
+      bottom: 8%;
+      background: linear-gradient(180deg, #1b1b1f 0%, #141417 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      border-radius: 2px;
+      z-index: 10;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(0);
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
+    }
 
-        /* Ebene 1 (z-index: 1): Rückwand & tiefblaues Innenfutter */
-        .env-back {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            border-radius: 3px;
-            background-color: var(--lining-royal);
-            background-image:
-                radial-gradient(circle at 50% 35%, rgba(35, 83, 171, 0.25), transparent 72%),
-                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0px, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 14px);
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            overflow: hidden;
-        }
+    .letter-peek.rising {
+      opacity: 1;
+      transform: translateY(-44%);
+    }
 
-        /* Ebene 2 (z-index: 2): Briefbogen im Inneren mit goldenem Doppelrahmen */
-        .env-letter-sheet {
-            position: absolute;
-            left: 5%;
-            bottom: 4%;
-            width: 90%;
-            height: 88%;
-            z-index: 2;
-            background: var(--paper-charcoal);
-            border-radius: 2px;
-            border: 1px solid rgba(212, 175, 55, 0.48);
-            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.75);
-            padding: 18px 22px;
-            transform: translateY(0);
-            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
-            pointer-events: none;
-            overflow: hidden;
-        }
+    .letter-peek-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .env-letter-sheet::after {
-            content: '';
-            position: absolute;
-            inset: 6px;
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            pointer-events: none;
-        }
+    .peek-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
 
-        .preview-lines {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 12px;
-            opacity: 0.35;
-        }
+    .peek-line {
+      width: 82%;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.24);
+    }
 
-        .preview-lines span {
-            display: block;
-            height: 1px;
-            background: var(--gold-primary);
-        }
+    /* Completely opaque front pocket so nothing shines through */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      border-radius: 4px;
+      overflow: hidden;
+    }
 
-        /* Ebene 3 (z-index: 3): Vordere Umschlagtasche */
-        .env-pocket {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
-            border-radius: 3px;
-            overflow: hidden;
-        }
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-        /* Ebene 4 (z-index: 4 -> wechselt bei 90° auf z-index: 1): Obere Umschlagklappe */
-        .env-flap-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 62%;
-            z-index: 4;
-            transform-origin: top center;
-            transform-style: preserve-3d;
-            transition: transform 0.85s cubic-bezier(0.32, 0.05, 0.25, 1);
-            pointer-events: none;
-        }
+    /* Top flap hinge - uses clean 2.5D rotation without nested preserve-3d glitches */
+    .flap-hinge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: 50% 0%;
+      transform: perspective(950px) rotateX(0deg);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 30;
+      pointer-events: none;
+    }
 
-        .env-flap-front {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
+    .flap-hinge.opening {
+      transform: perspective(950px) rotateX(180deg);
+    }
 
-        .env-flap-back {
-            position: absolute;
-            inset: 0;
-            transform: rotateX(180deg);
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
+    .flap-hinge.behind {
+      z-index: 5;
+    }
 
-        /* =========================================================================
-           HORIZONTAL BRECHENDES KÖNIGSBLAUES DRACHEN-WACHSSIEGEL
-           ========================================================================= */
-        .seal-hitarea {
-            position: absolute;
-            left: 50%;
-            top: 56%;
-            transform: translate(-50%, -50%);
-            width: 96px;
-            height: 96px;
-            z-index: 15;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            border-radius: 50%;
-            outline: none;
-            transition: transform 0.28s ease;
-        }
+    .flap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+    }
 
-        .seal-hitarea:hover:not(:disabled),
-        .seal-hitarea:focus-visible:not(:disabled) {
-            transform: translate(-50%, -50%) scale(1.045);
-        }
+    .flap-inside-svg {
+      display: none;
+    }
 
-        .seal-hitarea:disabled {
-            cursor: default;
-        }
+    .flap-hinge.show-inside .flap-outside-svg {
+      display: none;
+    }
 
-        /* Obere Siegelhälfte (sitzt auf der Klappe und klappt mit ihr hoch) */
-        .seal-half-top {
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            width: 92px;
-            height: 92px;
-            transform: translate(-50%, 40%);
-            pointer-events: none;
-            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
-            transition: transform 0.35s ease;
-        }
+    .flap-hinge.show-inside .flap-inside-svg {
+      display: block;
+    }
 
-        /* Untere Siegelhälfte (bleibt auf der Umschlagtasche liegen) */
-        .seal-half-bottom {
-            position: absolute;
-            left: 50%;
-            top: 56%;
-            width: 92px;
-            height: 92px;
-            transform: translate(-50%, -50%);
-            z-index: 5;
-            pointer-events: none;
-            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
-            transition: transform 0.35s ease;
-        }
+    /* Royal blue dragon wax seal split horizontally */
+    .wax-seal-assembly {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: 86px;
+      height: 86px;
+      transform: translate(-50%, -50%);
+      z-index: 40;
+      pointer-events: none;
+    }
 
-        /* Horizontaler Riss genau quer durch die Siegelmitte */
-        .seal-crack-line {
-            position: absolute;
-            left: 50%;
-            top: 56%;
-            width: 84px;
-            height: 16px;
-            transform: translate(-50%, -50%);
-            z-index: 16;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
+    .seal-half {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
 
-        .envelope.cracking .seal-crack-line {
-            opacity: 1;
-        }
+    .seal-top {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 82% 47%, 66% 52%, 50% 48%, 34% 52%, 18% 47%, 0% 50%);
+      transform-origin: 50% 0%;
+    }
 
-        .envelope.cracking .seal-half-top {
-            transform: translate(-50%, calc(40% - 1.5px));
-        }
+    .seal-bottom {
+      clip-path: polygon(0% 50%, 18% 47%, 34% 52%, 50% 48%, 66% 52%, 82% 47%, 100% 50%, 100% 100%, 0% 100%);
+      transform-origin: 50% 100%;
+    }
 
-        .envelope.cracking .seal-half-bottom {
-            transform: translate(-50%, calc(-50% + 1.5px));
-        }
+    .crack-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 49%;
+      height: 3px;
+      opacity: 0;
+      transform: scaleX(0);
+      transition: transform 0.22s ease-out, opacity 0.2s ease;
+      z-index: 45;
+    }
 
-        /* Geöffneter Zustand der Umschlagklappe */
-        .envelope.flap-open .env-flap-wrapper {
-            transform: rotateX(180deg);
-        }
+    .wax-seal-assembly.cracked .crack-line {
+      opacity: 1;
+      transform: scaleX(1);
+    }
 
-        .envelope.flap-behind .env-flap-wrapper {
-            z-index: 1;
-        }
+    .wax-seal-assembly.broken .seal-top {
+      transform: translateY(-28px) scaleY(0.35);
+      opacity: 0;
+    }
 
-        /* Briefbogen gleitet aus dem Umschlag heraus */
-        .envelope.letter-rising .env-letter-sheet {
-            transform: translateY(-54%);
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
-        }
+    .wax-seal-assembly.broken .seal-bottom {
+      transform: translateY(3px);
+    }
 
-        /* Dezenter Hinweis unter dem Umschlag */
-        .hint-label {
-            margin-top: 28px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 0.74rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--gold-muted);
-            text-align: center;
-            transition: opacity 0.45s ease;
-            user-select: none;
-        }
+    .wax-seal-assembly.broken .crack-line {
+      opacity: 0;
+    }
 
-        .hint-label.hidden {
-            opacity: 0;
-        }
+    .hint-text {
+      margin-top: 26px;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, 0.72);
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
 
-        /* =========================================================================
-           BÜHNE 2: SCHWARZ-GOLDENER GEBURTSTAGSBRIEF MIT DRACHEN-WASSERZEICHEN
-           ========================================================================= */
-        .letter-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 14px;
-            background: rgba(8, 8, 10, 0.78);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.75s ease;
-            overflow-y: auto;
-        }
+    .hint-text.hidden {
+      opacity: 0;
+    }
 
-        .letter-overlay.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
+    /* Fullscreen Letter Modal */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(7, 7, 9, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+      z-index: 100;
+    }
 
-        .letter-card {
-            position: relative;
-            width: 100%;
-            max-width: 650px;
-            max-height: 90dvh;
-            overflow-y: auto;
-            background-color: var(--paper-charcoal);
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06), transparent 65%),
-                linear-gradient(180deg, #1a1a1e 0%, #141416 100%);
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            border-radius: 3px;
-            padding: 38px 30px 42px;
-            box-shadow:
-                0 30px 75px rgba(0, 0, 0, 0.92),
-                inset 0 0 40px rgba(0, 0, 0, 0.55);
-            transform: translateY(28px) scale(0.97);
-            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-            cursor: pointer;
-        }
+    .letter-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-        @media (min-width: 600px) {
-            .letter-card {
-                padding: 48px 54px 52px;
-            }
-        }
+    .letter-card {
+      position: relative;
+      width: min(94vw, 620px);
+      max-height: 88vh;
+      background: linear-gradient(165deg, #19191d 0%, #111114 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.9),
+        inset 0 0 50px rgba(0, 0, 0, 0.65);
+      padding: 14px;
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+    }
 
-        .letter-overlay.visible .letter-card {
-            transform: translateY(0) scale(1);
-        }
+    .letter-overlay.visible .letter-card {
+      transform: translateY(0) scale(1);
+    }
 
-        /* Doppelter Champagnergold-Haarlinienrahmen */
-        .inner-frame {
-            position: absolute;
-            inset: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            pointer-events: none;
-            z-index: 2;
-        }
+    .letter-inner-frame {
+      position: relative;
+      width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 46px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+    }
 
-        /* Vier dezente goldene Eckornamente */
-        .corner-ornament {
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0.75;
-        }
-        .corner-tl { top: 10px; left: 10px; }
-        .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-        .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-        .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+    .letter-inner-frame::-webkit-scrollbar {
+      width: 5px;
+    }
 
-        /* Dezentes halbtransparentes Drachen-Wasserzeichen in der Blattmitte */
-        .dragon-watermark {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 270px;
-            height: 270px;
-            transform: translate(-50%, -50%);
-            opacity: 0.065;
-            pointer-events: none;
-            z-index: 1;
-        }
+    .letter-inner-frame::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 3px;
+    }
 
-        /* Feine goldene Schreiblinien im Hintergrund */
-        .ruled-paper {
-            position: relative;
-            z-index: 4;
-            background-image: repeating-linear-gradient(
-                to bottom,
-                transparent 0px,
-                transparent 33px,
-                var(--gold-line) 34px
-            );
-            background-position: 0 8px;
-        }
+    /* Gold corner brackets */
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.75;
+    }
 
-        .letter-salutation {
-            font-family: 'Alex Brush', cursive;
-            font-size: clamp(2rem, 5vw, 2.55rem);
-            font-weight: 400;
-            color: var(--gold-champagne);
-            margin: 0 0 18px 0;
-            line-height: 1.25;
-            min-height: 1.25em;
-            text-shadow: 0 1px 10px rgba(212, 175, 55, 0.2);
-        }
+    .corner-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+    .corner-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+    .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+    .corner-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
 
-        .letter-body {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(1.16rem, 2.7vw, 1.32rem);
-            font-style: italic;
-            font-weight: 400;
-            line-height: 34px;
-            color: var(--gold-bright);
-            letter-spacing: 0.01em;
-        }
+    /* Centered subtle dragon crest watermark */
+    .dragon-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(62%, 270px);
+      transform: translate(-50%, -50%);
+      opacity: 0.085;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        .letter-body p {
-            margin: 0 0 18px 0;
-        }
+    .letter-content {
+      position: relative;
+      z-index: 2;
+    }
 
-        .letter-closing {
-            font-family: 'Alex Brush', cursive;
-            font-size: clamp(1.85rem, 4.5vw, 2.35rem);
-            color: var(--gold-champagne);
-            margin-top: 24px;
-            line-height: 1.3;
-            min-height: 1.3em;
-            text-shadow: 0 1px 10px rgba(212, 175, 55, 0.2);
-        }
+    .salutation {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.1rem, 5.5vw, 2.75rem);
+      color: var(--gold);
+      margin-bottom: 18px;
+      line-height: 1.15;
+      min-height: 1.2em;
+    }
 
-        /* Kleiner goldener Tinten-Cursor während der Schreibanimation */
-        .ink-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.05em;
-            background-color: var(--gold-primary);
-            box-shadow: 0 0 8px var(--gold-champagne);
-            vertical-align: -0.15em;
-            margin-left: 2px;
-            animation: inkPulse 0.85s ease-in-out infinite;
-        }
+    .paragraphs p {
+      font-size: clamp(1.12rem, 2.8vw, 1.26rem);
+      font-style: italic;
+      line-height: 1.82;
+      color: var(--ink-gold);
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
 
-        @keyframes inkPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
-        }
+    .closing-block {
+      margin-top: 24px;
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.9rem, 5vw, 2.45rem);
+      color: var(--gold);
+      line-height: 1.25;
+    }
 
-        /* Dezente Scrollbar für lange Texte auf kleinen Bildschirmen */
-        .letter-card::-webkit-scrollbar {
-            width: 5px;
-        }
-        .letter-card::-webkit-scrollbar-track {
-            background: #121214;
-        }
-        .letter-card::-webkit-scrollbar-thumb {
-            background: rgba(212, 175, 55, 0.35);
-            border-radius: 3px;
-        }
-    </style>
+    .closing-line {
+      display: block;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--gold);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .skip-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, 0.42);
+      transition: opacity 0.4s ease;
+    }
+  </style>
 </head>
 <body>
-    <div class="cotton-texture"></div>
 
-    <!-- Gemeinsame SVG-Definitionen für Goldverläufe, Wachs-Relief & Drachen-Emblem -->
-    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-        <defs>
-            <!-- Warmes Champagnergold -->
-            <linearGradient id="champagneGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3dfa2"/>
-                <stop offset="45%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#9e7e28"/>
-            </linearGradient>
+  <!-- Shared SVG definitions for the heraldic dragon & royal blue wax seal -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <radialGradient id="blueWaxGrad" cx="36%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#3f76e0" />
+        <stop offset="48%" stop-color="#174299" />
+        <stop offset="85%" stop-color="#0d2861" />
+        <stop offset="100%" stop-color="#08193d" />
+      </radialGradient>
 
-            <!-- Königsblaues Siegelwachs (3D-Verlauf) -->
-            <radialGradient id="royalWaxGrad" cx="36%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#2e67cc"/>
-                <stop offset="42%" stop-color="#183f87"/>
-                <stop offset="82%" stop-color="#0f2859"/>
-                <stop offset="100%" stop-color="#081633"/>
-            </radialGradient>
+      <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f3d98b" />
+        <stop offset="50%" stop-color="#cfa63a" />
+        <stop offset="100%" stop-color="#9e7821" />
+      </linearGradient>
 
-            <!-- Innerer Siegelspiegel -->
-            <radialGradient id="royalWaxInner" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#1d4a9e"/>
-                <stop offset="70%" stop-color="#122e66"/>
-                <stop offset="100%" stop-color="#0b1d42"/>
-            </radialGradient>
+      <!-- Heraldic Dragon Emblem -->
+      <g id="dragon-emblem">
+        <path d="M50 16 C45 16, 41 19, 41 23 C41 26, 43 28, 46 29 C42 32, 39 37, 40 43 C34 40, 27 33, 21 31 C24 37, 27 42, 33 45 C26 46, 20 45, 16 43 C20 49, 27 52, 35 51 C33 56, 34 62, 38 66 C34 69, 30 73, 29 78 C34 76, 39 73, 43 69 C46 73, 48 79, 46 84 C51 81, 54 75, 54 69 C58 72, 63 75, 69 76 C66 71, 62 67, 58 64 C63 60, 65 53, 62 47 C69 48, 76 45, 81 40 C75 41, 69 41, 64 39 C70 36, 74 31, 77 25 C71 28, 64 33, 58 37 C58 31, 55 27, 51 25 C54 24, 56 22, 56 19 C56 17, 53 16, 50 16 Z" />
+        <path d="M47 16 L43 11 L46 15 M52 16 L56 11 L53 15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>
 
-            <!-- Drachen-Relief in abgestuften Königsblau-Tönen -->
-            <linearGradient id="dragonBlueRelief" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#5a92f5"/>
-                <stop offset="50%" stop-color="#285ec2"/>
-                <stop offset="100%" stop-color="#0d234f"/>
-            </linearGradient>
+      <!-- Complete Wax Seal Graphic -->
+      <g id="wax-seal-graphic">
+        <!-- Irregular organic outer wax rim -->
+        <path d="M50 4 C61 3, 73 7, 81 15 C89 23, 95 34, 95 46 C96 58, 91 71, 83 80 C74 89, 62 95, 50 95 C37 95, 25 90, 16 81 C8 72, 4 59, 5 46 C5 34, 11 22, 20 14 C28 7, 39 4, 50 4 Z"
+              fill="url(#blueWaxGrad)" />
+        <!-- Inner pressed ring -->
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#091b42" stroke-width="2.5" opacity="0.7" />
+        <circle cx="50" cy="50" r="32.5" fill="none" stroke="#5b8ef0" stroke-width="1" opacity="0.45" />
+        <!-- Embossed Dragon in center -->
+        <g transform="translate(15, 14) scale(0.7)" fill="#6da0ff" opacity="0.88" color="#6da0ff">
+          <use href="#dragon-emblem" />
+        </g>
+      </g>
+    </defs>
+  </svg>
 
-            <!-- Clip-Paths für die saubere horizontale Teilung des Siegels -->
-            <clipPath id="clipSealTop">
-                <path d="M 0,0 L 100,0 L 100,50 L 76,48.5 L 54,51.2 L 32,48.8 L 14,50.8 L 0,50 Z"/>
-            </clipPath>
-            <clipPath id="clipSealBottom">
-                <path d="M 0,50 L 14,50.8 L 32,48.8 L 54,51.2 L 76,48.5 L 100,50 L 100,100 L 0,100 Z"/>
-            </clipPath>
+  <main class="stage">
+    <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Geburtstagskarte öffnen">
+      <div class="envelope">
+        <!-- Back interior -->
+        <div class="envelope-back"></div>
 
-            <!-- Komplettes königsblaues Wachssiegel mit geprägtem Drachen -->
-            <g id="royalDragonSeal">
-                <!-- Organischer Wachsrand -->
-                <path d="M50,4 C59,3.5 67,7.5 74,12 C81,16.5 89,22 92,30 C95,38 96,46 94.5,55 C93,64 89,73 82,80 C75,87 66,93 56,95 C46,97 36,94.5 27,89 C18,83.5 11,76 7.5,66 C4,56 4.5,45 8,35 C11.5,25 18,17 26,11.5 C34,6 41,4.5 50,4 Z"
-                      fill="url(#royalWaxGrad)" stroke="#081530" stroke-width="1"/>
-                <!-- Glanzkante am äußeren Wachswulst -->
-                <path d="M26,13 C34,7.5 42,6 50,5.8 C59,5.5 66,9 73,13.5"
-                      fill="none" stroke="rgba(130, 175, 255, 0.45)" stroke-width="1.6" stroke-linecap="round"/>
-                <!-- Vertiefter innerer Siegelring -->
-                <circle cx="50" cy="50" r="33" fill="url(#royalWaxInner)" stroke="#091938" stroke-width="1.6"/>
-                <circle cx="50" cy="50" r="30.5" fill="none" stroke="rgba(110, 162, 255, 0.32)" stroke-width="0.9"/>
-
-                <!-- Detailreicher geprägter Drache im Zentrum -->
-                <g transform="translate(50,50) scale(0.86) translate(-50,-50)">
-                    <!-- Dunkler Prägeschatten für Tiefe -->
-                    <g transform="translate(1.2, 1.5)" fill="#07132b" opacity="0.85">
-                        <!-- Geschwungener Drachenkörper & Schweif -->
-                        <path d="M47,20 C39,21 33,27 34,34 C35,41 44,44 45,51 C46,58 36,63 37,71 C38,77 45,81 53,80 C60,79 66,74 65,68 C64,63 57,62 56,57 C55,52 63,47 62,40 C61,34 55,31 53,26 Z"/>
-                        <!-- Drachenkopf & Hörner -->
-                        <path d="M46,22 C43,18 39,15 35,14 C38,17 40,20 41,23 C37,22 33,23 30,26 C34,26 37,27 40,28 C37,30 35,32 35,35 C39,33 43,31 47,30 C51,29 55,26 55,22 C55,19 52,16 49,14 C49,17 48,20 46,22 Z"/>
-                        <!-- Ausgebreitete Schwingen -->
-                        <path d="M44,36 C34,31 23,32 16,39 C22,38 26,39 29,42 C24,42 20,44 18,48 C24,46 29,46 33,48 C29,50 26,52 25,55 C31,52 37,50 43,49 Z"/>
-                        <path d="M56,36 C66,31 77,32 84,39 C78,38 74,39 71,42 C76,42 80,44 82,48 C76,46 71,46 67,48 C71,50 74,52 75,55 C69,52 63,50 57,49 Z"/>
-                        <!-- Flammen-/Schweifspitze -->
-                        <path d="M55,79 C61,82 68,81 73,76 C69,77 66,76 64,74 C67,73 69,71 70,68 C66,70 62,72 58,74 Z"/>
-                    </g>
-
-                    <!-- Haupt-Relief des blauen Drachens -->
-                    <g fill="url(#dragonBlueRelief)" stroke="#4c84eb" stroke-width="0.55" stroke-linejoin="round">
-                        <!-- Geschwungener Drachenkörper & Schweif -->
-                        <path d="M47,20 C39,21 33,27 34,34 C35,41 44,44 45,51 C46,58 36,63 37,71 C38,77 45,81 53,80 C60,79 66,74 65,68 C64,63 57,62 56,57 C55,52 63,47 62,40 C61,34 55,31 53,26 Z"/>
-                        <!-- Drachenkopf, Schnauze & Hörner -->
-                        <path d="M46,22 C43,18 39,15 35,14 C38,17 40,20 41,23 C37,22 33,23 30,26 C34,26 37,27 40,28 C37,30 35,32 35,35 C39,33 43,31 47,30 C51,29 55,26 55,22 C55,19 52,16 49,14 C49,17 48,20 46,22 Z"/>
-                        <!-- Linke Schwinge -->
-                        <path d="M44,36 C34,31 23,32 16,39 C22,38 26,39 29,42 C24,42 20,44 18,48 C24,46 29,46 33,48 C29,50 26,52 25,55 C31,52 37,50 43,49 Z"/>
-                        <!-- Rechte Schwinge -->
-                        <path d="M56,36 C66,31 77,32 84,39 C78,38 74,39 71,42 C76,42 80,44 82,48 C76,46 71,46 67,48 C71,50 74,52 75,55 C69,52 63,50 57,49 Z"/>
-                        <!-- Krallen & Rückenkamm-Details -->
-                        <path d="M38,57 L32,60 L35,62 M61,52 L67,55 L64,57" fill="none" stroke="#6aa0ff" stroke-width="1.3" stroke-linecap="round"/>
-                        <!-- Schweifspitze -->
-                        <path d="M55,79 C61,82 68,81 73,76 C69,77 66,76 64,74 C67,73 69,71 70,68 C66,70 62,72 58,74 Z"/>
-                    </g>
-                </g>
-            </g>
-
-            <!-- Filigranes Drachen-Emblem für das Brief-Wasserzeichen -->
-            <g id="dragonWatermarkShape">
-                <path d="M100,26 C82,28 68,41 70,56 C72,71 91,78 93,93 C95,108 74,119 76,136 C78,149 93,158 110,156 C125,154 138,143 136,130 C134,119 119,117 117,106 C115,95 132,84 130,69 C128,56 115,50 111,39 Z"
-                      fill="url(#champagneGold)"/>
-                <path d="M98,30 C91,22 83,15 74,13 C81,20 85,26 87,32 C79,30 70,32 64,39 C72,39 79,41 85,43 C79,47 74,52 74,58 C83,54 91,50 100,48 C109,45 117,39 117,30 C117,24 111,17 104,13 C104,20 102,26 98,30 Z"
-                      fill="url(#champagneGold)"/>
-                <path d="M92,60 C70,49 46,52 31,67 C44,65 53,67 59,73 C48,73 40,78 35,86 C48,82 59,82 68,86 C59,90 53,95 51,101 C64,95 77,90 90,88 Z"
-                      fill="url(#champagneGold)"/>
-                <path d="M118,60 C140,49 164,52 179,67 C166,65 157,67 151,73 C162,73 170,78 175,86 C162,82 151,82 142,86 C151,90 157,95 159,101 C146,95 133,90 120,88 Z"
-                      fill="url(#champagneGold)"/>
-                <path d="M114,154 C127,160 142,158 153,147 C144,149 138,147 134,143 C140,141 144,136 146,130 C138,134 129,139 121,143 Z"
-                      fill="url(#champagneGold)"/>
-            </g>
-        </defs>
-    </svg>
-
-    <!-- BÜHNE 1: BRIEFUMSCHLAG MIT DRACHEN-WACHSSIEGEL -->
-    <main class="stage" id="envelopeStage">
-        <div class="envelope-perspective">
-            <div class="envelope" id="envelope">
-                <!-- Ebene 1: Rückwand & königsblaues Innenfutter -->
-                <div class="env-back"></div>
-
-                <!-- Ebene 2: Briefbogen im Umschlag -->
-                <div class="env-letter-sheet" aria-hidden="true">
-                    <div class="preview-lines">
-                        <span style="width: 34%;"></span>
-                        <span style="width: 92%;"></span>
-                        <span style="width: 86%;"></span>
-                        <span style="width: 90%;"></span>
-                        <span style="width: 68%;"></span>
-                    </div>
-                </div>
-
-                <!-- Ebene 3: Vordere Umschlagtasche (mattes Anthrazit-Schwarz & Goldlinien) -->
-                <div class="env-pocket">
-                    <svg viewBox="0 0 450 296" width="100%" height="100%" preserveAspectRatio="none">
-                        <!-- Linke und rechte Seitenflügel -->
-                        <polygon points="0,0 225,156 0,296" fill="#151518"/>
-                        <polygon points="450,0 225,156 450,296" fill="#141417"/>
-                        <!-- Untere Umschlaglasche -->
-                        <polygon points="0,296 225,146 450,296" fill="#18181c"/>
-                        <!-- Feine goldene Falzkanten & äußerer Doppelrahmen -->
-                        <polyline points="0,296 225,146 450,296" fill="none" stroke="rgba(212, 175, 55, 0.34)" stroke-width="1"/>
-                        <rect x="6" y="6" width="438" height="284" fill="none" stroke="rgba(212, 175, 55, 0.24)" stroke-width="0.9"/>
-                    </svg>
-                </div>
-
-                <!-- Untere Hälfte des gebrochenen Wachssiegels (bleibt auf der Tasche) -->
-                <div class="seal-half-bottom" aria-hidden="true">
-                    <svg viewBox="0 0 100 100" width="100%" height="100%">
-                        <g clip-path="url(#clipSealBottom)">
-                            <use href="#royalDragonSeal"/>
-                        </g>
-                    </svg>
-                </div>
-
-                <!-- Ebene 4: Obere Umschlagklappe & obere Hälfte des Wachssiegels -->
-                <div class="env-flap-wrapper" id="flapWrapper">
-                    <!-- Außenseite der Klappe -->
-                    <div class="env-flap-front">
-                        <svg viewBox="0 0 450 184" width="100%" height="100%" preserveAspectRatio="none">
-                            <defs>
-                                <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
-                                    <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.72"/>
-                                </filter>
-                            </defs>
-                            <!-- Schwarze Klappenform -->
-                            <polygon points="0,0 450,0 225,174" fill="#1a1a1e" filter="url(#flapShadow)"/>
-                            <!-- Goldener doppelter Linienrahmen entlang der Klappe -->
-                            <polyline points="2,1 225,173 448,1" fill="none" stroke="url(#champagneGold)" stroke-width="1.2" opacity="0.78"/>
-                            <polyline points="12,5 225,164 438,5" fill="none" stroke="rgba(212, 175, 55, 0.32)" stroke-width="0.85"/>
-                            <!-- Dezente, würdevolle Goldornamente an der Klappenspitze -->
-                            <path d="M 186,128 C 198,136 211,142 225,146 C 239,142 252,136 264,128" fill="none" stroke="rgba(212, 175, 55, 0.42)" stroke-width="0.9"/>
-                            <circle cx="225" cy="146" r="1.8" fill="#d4af37" opacity="0.65"/>
-                        </svg>
-
-                        <!-- Obere Hälfte des Drachen-Siegels (klappt mit der Klappe hoch) -->
-                        <div class="seal-half-top" aria-hidden="true">
-                            <svg viewBox="0 0 100 100" width="100%" height="100%">
-                                <g clip-path="url(#clipSealTop)">
-                                    <use href="#royalDragonSeal"/>
-                                </g>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- Innenseite der Klappe (wird beim Hochklappen sichtbar) -->
-                    <div class="env-flap-back">
-                        <svg viewBox="0 0 450 184" width="100%" height="100%" preserveAspectRatio="none">
-                            <polygon points="0,0 450,0 225,174" fill="#101b33"/>
-                            <polyline points="4,2 225,171 446,2" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Horizontaler Bruch-Riss im Moment des Öffnens -->
-                <div class="seal-crack-line" aria-hidden="true">
-                    <svg viewBox="0 0 100 16" width="100%" height="100%">
-                        <polyline points="6,8 20,9.5 38,6.5 58,10 78,6 94,8"
-                                  fill="none" stroke="#6aa0ff" stroke-width="1.4" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-                <!-- Klick-/Tipp-Fläche auf dem Wachssiegel -->
-                <button class="seal-hitarea" id="openSealBtn" aria-label="Wachssiegel brechen und Geburtstagskarte öffnen"></button>
-            </div>
+        <!-- Emerging letter preview -->
+        <div class="letter-peek" id="letterPeek">
+          <div class="letter-peek-inner">
+            <div class="peek-title">Lieber Papa,</div>
+            <div class="peek-line"></div>
+            <div class="peek-line" style="width: 74%;"></div>
+            <div class="peek-line" style="width: 78%;"></div>
+          </div>
         </div>
 
-        <p class="hint-label" id="hintLabel">Tippe auf das Wachssiegel, um die Karte zu öffnen</p>
-    </main>
+        <!-- Opaque front pocket (left, right, bottom flaps) -->
+        <div class="envelope-pocket">
+          <svg viewBox="0 0 430 295" preserveAspectRatio="none">
+            <!-- Left flap -->
+            <polygon points="0,0 218,154 0,295" fill="#141417" />
+            <!-- Right flap -->
+            <polygon points="430,0 212,154 430,295" fill="#141417" />
+            <!-- Bottom flap -->
+            <polygon points="0,295 215,142 430,295" fill="#17171b" />
+            <!-- Fine gold seam lines -->
+            <polyline points="0,0 215,152 430,0" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1" />
+            <polyline points="0,295 215,142 430,295" fill="none" stroke="rgba(212,175,55,0.48)" stroke-width="1.2" />
+            <!-- Outer double gold frame -->
+            <rect x="4" y="4" width="422" height="287" fill="none" stroke="rgba(212,175,55,0.38)" stroke-width="1" />
+          </svg>
+        </div>
 
-    <!-- BÜHNE 2: GEBURTSTAGSBRIEF -->
-    <section class="letter-overlay" id="letterOverlay" aria-hidden="true">
-        <article class="letter-card" id="letterCard" title="Tippe auf den Brief, um den gesamten Text sofort anzuzeigen">
-            <div class="inner-frame"></div>
+        <!-- Top flap -->
+        <div class="flap-hinge" id="flapHinge">
+          <!-- Outside of top flap -->
+          <svg class="flap-svg flap-outside-svg" viewBox="0 0 430 172" preserveAspectRatio="none">
+            <polygon points="0,0 430,0 215,172" fill="#1a1a1f" />
+            <polyline points="2,1 215,169 428,1" fill="none" stroke="rgba(212,175,55,0.58)" stroke-width="1.4" />
+            <polyline points="12,5 215,160 418,5" fill="none" stroke="rgba(212,175,55,0.24)" stroke-width="0.9" />
+          </svg>
+          <!-- Inside lining of top flap (shown once rotated past 90 deg) -->
+          <svg class="flap-svg flap-inside-svg" viewBox="0 0 430 172" preserveAspectRatio="none">
+            <polygon points="0,0 430,0 215,172" fill="#0f172a" />
+            <polyline points="2,1 215,169 428,1" fill="none" stroke="rgba(212,175,55,0.42)" stroke-width="1.2" />
+          </svg>
+        </div>
 
-            <!-- Vier dezente goldene Eckverzierungen -->
-            <svg class="corner-ornament corner-tl" viewBox="0 0 40 40">
-                <path d="M2,36 L2,2 L36,2" fill="none" stroke="#d4af37" stroke-width="1.2"/>
-                <path d="M6,26 L6,6 L26,6" fill="none" stroke="#d4af37" stroke-width="0.7" opacity="0.6"/>
-                <circle cx="6" cy="6" r="1.8" fill="#d4af37"/>
-            </svg>
-            <svg class="corner-ornament corner-tr" viewBox="0 0 40 40">
-                <path d="M2,36 L2,2 L36,2" fill="none" stroke="#d4af37" stroke-width="1.2"/>
-                <path d="M6,26 L6,6 L26,6" fill="none" stroke="#d4af37" stroke-width="0.7" opacity="0.6"/>
-                <circle cx="6" cy="6" r="1.8" fill="#d4af37"/>
-            </svg>
-            <svg class="corner-ornament corner-bl" viewBox="0 0 40 40">
-                <path d="M2,36 L2,2 L36,2" fill="none" stroke="#d4af37" stroke-width="1.2"/>
-                <path d="M6,26 L6,6 L26,6" fill="none" stroke="#d4af37" stroke-width="0.7" opacity="0.6"/>
-                <circle cx="6" cy="6" r="1.8" fill="#d4af37"/>
-            </svg>
-            <svg class="corner-ornament corner-br" viewBox="0 0 40 40">
-                <path d="M2,36 L2,2 L36,2" fill="none" stroke="#d4af37" stroke-width="1.2"/>
-                <path d="M6,26 L6,6 L26,6" fill="none" stroke="#d4af37" stroke-width="0.7" opacity="0.6"/>
-                <circle cx="6" cy="6" r="1.8" fill="#d4af37"/>
-            </svg>
+        <!-- Horizontally splitting royal blue dragon wax seal -->
+        <div class="wax-seal-assembly" id="waxSeal">
+          <svg class="seal-half seal-top" viewBox="0 0 100 100">
+            <use href="#wax-seal-graphic" />
+          </svg>
+          <svg class="seal-half seal-bottom" viewBox="0 0 100 100">
+            <use href="#wax-seal-graphic" />
+          </svg>
+          <svg class="crack-line" viewBox="0 0 100 10" preserveAspectRatio="none">
+            <polyline points="0,5 20,2 40,8 60,3 80,7 100,5" fill="none" stroke="#8bb4ff" stroke-width="2.4" />
+          </svg>
+        </div>
+      </div>
+    </div>
 
-            <!-- Dezentes halbtransparentes Drachen-Wasserzeichen in der Mitte -->
-            <svg class="dragon-watermark" viewBox="0 0 210 180" aria-hidden="true">
-                <use href="#dragonWatermarkShape"/>
-            </svg>
+    <div class="hint-text" id="hintText">Tippe auf das Wachssiegel, um die Karte zu öffnen</div>
+  </main>
 
-            <!-- Briefinhalt mit Schreiblinien -->
-            <div class="ruled-paper">
-                <h1 class="letter-salutation" id="salutationEl"></h1>
-                <div class="letter-body" id="bodyEl"></div>
-                <div class="letter-closing" id="closingEl"></div>
-            </div>
-        </article>
-    </section>
+  <!-- Fullscreen reading modal -->
+  <div class="letter-overlay" id="letterOverlay">
+    <article class="letter-card" id="letterCard">
+      <div class="letter-inner-frame">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
 
-    <script>
-        /* =========================================================================
-           HIER DEINEN PERSÖNLICHEN GEBURTSTAGSTEXT EINTRAGEN:
-           ========================================================================= */
-        const LETTER_DATA = {
-            salutation: "Lieber Papa,",
-            paragraphs: [
-                "zu deinem Geburtstag wünsche ich dir von ganzem Herzen alles erdenklich Gute, Gesundheit, Kraft und viele glückliche Momente im neuen Lebensjahr.",
-                "Danke für alles, was du jeden Tag für uns tust, für deinen Rückhalt und dafür, dass du immer da bist, wenn man dich braucht.",
-                "Ich hoffe, du kannst deinen Tag heute in Ruhe genießen und dich ordentlich feiern lassen. Auf viele weitere gemeinsame Jahre und schöne Erlebnisse!"
-            ],
-            closing: "Alles Gute zum Geburtstag, Dein Steven"
-        };
+        <svg class="dragon-watermark" viewBox="0 0 100 100" fill="url(#goldFoilGrad)" color="#d4af37">
+          <use href="#dragon-emblem" />
+        </svg>
 
-        /* =========================================================================
-           ANIMATIONS- & SCHREIBMASCHINEN-STEUERUNG
-           ========================================================================= */
-        (function () {
-            const envelope = document.getElementById('envelope');
-            const openSealBtn = document.getElementById('openSealBtn');
-            const hintLabel = document.getElementById('hintLabel');
-            const envelopeStage = document.getElementById('envelopeStage');
-            const letterOverlay = document.getElementById('letterOverlay');
-            const letterCard = document.getElementById('letterCard');
+        <div class="letter-content">
+          <h1 class="salutation" id="salutationEl"></h1>
+          <div class="paragraphs" id="paragraphsEl"></div>
+          <div class="closing-block" id="closingEl"></div>
+          <div class="skip-hint" id="skipHint">Tippe auf den Brief, um den gesamten Text sofort anzuzeigen</div>
+        </div>
+      </div>
+    </article>
+  </div>
 
-            const salutationEl = document.getElementById('salutationEl');
-            const bodyEl = document.getElementById('bodyEl');
-            const closingEl = document.getElementById('closingEl');
+  <script>
+    const LETTER_DATA = {
+      salutation: "Lieber Papa,",
+      paragraphs: [
+        "zu deinem Geburtstag wünsche ich dir von ganzem Herzen alles erdenklich Gute, viel Gesundheit, innere Ruhe und unzählige glückliche Momente im neuen Lebensjahr.",
+        "Man sagt es im Alltag viel zu selten, aber ich bin dir unendlich dankbar für alles, was du jeden einzelnen Tag für uns leistest. Für deine Kraft, deinen unermüdlichen Einsatz, deinen Rückhalt und das beruhigende Gefühl, immer jemanden an seiner Seite zu haben, auf den man sich blind verlassen kann.",
+        "Du stellst so oft deine eigenen Bedürfnisse hinten an, damit es allen anderen gut geht. Umso mehr wünsche ich mir für dich, dass du heute und im gesamten kommenden Jahr öfter bewusst durchatmen, deine Erfolge genießen und dir selbst genau die Zeit schenken kannst, die du dir so sehr verdient hast.",
+        "Ich bin stolz darauf, dein Sohn zu sein, und freue mich jetzt schon auf viele weitere gemeinsame Jahre, gute Gespräche und besondere Erlebnisse mit dir. Lass dich heute ordentlich feiern!"
+      ],
+      closingLine1: "Alles Gute zum Geburtstag,",
+      closingLine2: "Dein Steven"
+    };
 
-            let isOpening = false;
-            let isTyping = false;
-            let skipRequested = false;
-            let typingTimer = null;
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const flapHinge = document.getElementById("flapHinge");
+    const waxSeal = document.getElementById("waxSeal");
+    const letterPeek = document.getElementById("letterPeek");
+    const hintText = document.getElementById("hintText");
+    const letterOverlay = document.getElementById("letterOverlay");
+    const letterCard = document.getElementById("letterCard");
+    const salutationEl = document.getElementById("salutationEl");
+    const paragraphsEl = document.getElementById("paragraphsEl");
+    const closingEl = document.getElementById("closingEl");
+    const skipHint = document.getElementById("skipHint");
 
-            const cursorEl = document.createElement('span');
-            cursorEl.className = 'ink-cursor';
+    let isOpened = false;
+    let isTyping = false;
+    let skipRequested = false;
 
-            function renderFullTextImmediately() {
-                if (typingTimer) {
-                    clearTimeout(typingTimer);
-                    typingTimer = null;
-                }
-                isTyping = false;
-                if (cursorEl.parentNode) {
-                    cursorEl.parentNode.removeChild(cursorEl);
-                }
+    function openEnvelope() {
+      if (isOpened) return;
+      isOpened = true;
+      envelopeWrapper.classList.add("opened");
+      hintText.classList.add("hidden");
 
-                salutationEl.textContent = LETTER_DATA.salutation;
-                bodyEl.innerHTML = '';
-                LETTER_DATA.paragraphs.forEach((text) => {
-                    const p = document.createElement('p');
-                    p.textContent = text;
-                    bodyEl.appendChild(p);
-                });
-                closingEl.textContent = LETTER_DATA.closing;
-            }
+      // 1. Horizontal crack appears across the blue dragon wax seal
+      waxSeal.classList.add("cracked");
 
-            function startTypewriter() {
-                isTyping = true;
-                skipRequested = false;
+      // 2. Seal breaks horizontally and top flap begins swinging open
+      setTimeout(() => {
+        waxSeal.classList.add("broken");
+        flapHinge.classList.add("opening");
+      }, 280);
 
-                // Schreibqueue aus Anrede, Absätzen und Unterschrift aufbauen
-                const segments = [
-                    { target: salutationEl, text: LETTER_DATA.salutation, pauseAfter: 360 }
-                ];
+      // 3. Exactly at 90 degrees (edge-on), swap flap lining and move flap behind letter
+      setTimeout(() => {
+        flapHinge.classList.add("show-inside");
+        flapHinge.classList.add("behind");
+      }, 680);
 
-                LETTER_DATA.paragraphs.forEach((paragraphText) => {
-                    const p = document.createElement('p');
-                    bodyEl.appendChild(p);
-                    segments.push({ target: p, text: paragraphText, pauseAfter: 320 });
-                });
+      // 4. Letter slides smoothly upward out of the opaque pocket
+      setTimeout(() => {
+        letterPeek.classList.add("rising");
+      }, 950);
 
-                segments.push({ target: closingEl, text: LETTER_DATA.closing, pauseAfter: 0 });
+      // 5. Transition smoothly into the full-screen reading view and start typing
+      setTimeout(() => {
+        envelopeWrapper.classList.add("fade-out");
+        letterOverlay.classList.add("visible");
+        startTypewriter();
+      }, 1750);
+    }
 
-                let segIndex = 0;
-                let charIndex = 0;
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
 
-                function step() {
-                    if (skipRequested) {
-                        renderFullTextImmediately();
-                        return;
-                    }
+    async function typeTextInto(element, text, speed) {
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      element.appendChild(cursor);
 
-                    if (segIndex >= segments.length) {
-                        isTyping = false;
-                        // Cursor nach Abschluss sanft ausblenden
-                        setTimeout(() => {
-                            if (cursorEl.parentNode) {
-                                cursorEl.style.transition = 'opacity 0.6s ease';
-                                cursorEl.style.opacity = '0';
-                                setTimeout(() => {
-                                    if (cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
-                                }, 600);
-                            }
-                        }, 500);
-                        return;
-                    }
+      for (let i = 0; i < text.length; i++) {
+        if (skipRequested) {
+          cursor.remove();
+          element.textContent = text;
+          return;
+        }
+        cursor.insertAdjacentText("beforebegin", text[i]);
+        await sleep(speed);
+      }
+      cursor.remove();
+    }
 
-                    const current = segments[segIndex];
+    async function startTypewriter() {
+      isTyping = true;
 
-                    if (charIndex < current.text.length) {
-                        const ch = current.text.charAt(charIndex);
-                        current.target.textContent = current.text.slice(0, charIndex + 1);
-                        current.target.appendChild(cursorEl);
-                        charIndex++;
+      await typeTextInto(salutationEl, LETTER_DATA.salutation, 38);
+      if (!skipRequested) await sleep(220);
 
-                        // Sanft mitscrollen, falls der Text unten aus dem sichtbaren Bereich wächst
-                        letterCard.scrollTop = letterCard.scrollHeight;
+      for (const paragraphText of LETTER_DATA.paragraphs) {
+        const p = document.createElement("p");
+        paragraphsEl.appendChild(p);
+        await typeTextInto(p, paragraphText, 18);
+        if (!skipRequested) await sleep(240);
+      }
 
-                        let delay = 26;
-                        if (ch === '.' || ch === '!' || ch === '?') delay = 190;
-                        else if (ch === ',') delay = 110;
+      const line1 = document.createElement("span");
+      line1.className = "closing-line";
+      closingEl.appendChild(line1);
+      await typeTextInto(line1, LETTER_DATA.closingLine1, 32);
 
-                        typingTimer = setTimeout(step, delay);
-                    } else {
-                        segIndex++;
-                        charIndex = 0;
-                        typingTimer = setTimeout(step, current.pauseAfter);
-                    }
-                }
+      if (!skipRequested) await sleep(160);
 
-                step();
-            }
+      const line2 = document.createElement("span");
+      line2.className = "closing-line";
+      closingEl.appendChild(line2);
+      await typeTextInto(line2, LETTER_DATA.closingLine2, 36);
 
-            // Tippen auf den Brief während des Schreibens zeigt sofort alles an
-            letterCard.addEventListener('click', () => {
-                if (isTyping) {
-                    skipRequested = true;
-                }
-            });
+      isTyping = false;
+      skipHint.style.opacity = "0";
+    }
 
-            // Öffnungssequenz beim Tippen auf das blaue Drachen-Wachssiegel
-            openSealBtn.addEventListener('click', () => {
-                if (isOpening) return;
-                isOpening = true;
-                openSealBtn.disabled = true;
-                hintLabel.classList.add('hidden');
+    function renderInstantText() {
+      salutationEl.textContent = LETTER_DATA.salutation;
+      paragraphsEl.innerHTML = "";
+      for (const paragraphText of LETTER_DATA.paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = paragraphText;
+        paragraphsEl.appendChild(p);
+      }
+      closingEl.innerHTML = `
+        <span class="closing-line">${LETTER_DATA.closingLine1}</span>
+        <span class="closing-line">${LETTER_DATA.closingLine2}</span>
+      `;
+      skipHint.style.opacity = "0";
+    }
 
-                // Schritt 1: Horizontaler Riss im blauen Wachssiegel
-                envelope.classList.add('cracking');
+    envelopeWrapper.addEventListener("click", openEnvelope);
+    envelopeWrapper.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
 
-                // Schritt 2: Obere Klappe samt oberer Drachen-Siegelhälfte nach oben falten
-                setTimeout(() => {
-                    envelope.classList.add('flap-open');
-
-                    // Exakt bei 90° (Hälfte der 850ms Klappen-Transition) z-index hinter den Brief wechseln
-                    setTimeout(() => {
-                        envelope.classList.add('flap-behind');
-                    }, 425);
-                }, 260);
-
-                // Schritt 3: Briefbogen gleitet sauber nach oben aus dem Umschlag heraus
-                setTimeout(() => {
-                    envelope.classList.add('letter-rising');
-                }, 880);
-
-                // Schritt 4: Vollbild-Geburtstagsbrief einblenden & Schreibanimation starten
-                setTimeout(() => {
-                    envelopeStage.style.opacity = '0.15';
-                    letterOverlay.classList.add('visible');
-                    letterOverlay.setAttribute('aria-hidden', 'false');
-
-                    setTimeout(() => {
-                        startTypewriter();
-                    }, 450);
-                }, 1520);
-            });
-        })();
-    </script>
+    letterCard.addEventListener("click", () => {
+      if (isTyping && !skipRequested) {
+        skipRequested = true;
+        renderInstantText();
+      }
+    });
+  </script>
 </body>
 </html>
