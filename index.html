@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Alles Gute zum Geburtstag</title>
 
-    <!-- Edle Kalligrafie- & Kapitälchen-Schriften mit voller Umlaut-Unterstützung (latin-ext) -->
+    <!-- Edle Kalligrafie- & Kapitälchen-Schriften mit voller Umlaut-Unterstützung -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -79,10 +79,11 @@
             transition: opacity 0.6s ease;
         }
 
+        /* Explizite Breite & Mindesthöhe verhindern jedes Zusammenfallen */
         .envelope-perspective {
-            width: 100%;
-            max-width: 450px;
+            width: min(92vw, 450px);
             aspect-ratio: 1.52 / 1;
+            min-height: 220px;
             perspective: 1400px;
             position: relative;
         }
@@ -111,4 +112,998 @@
                 repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 1px, transparent 1px, transparent 12px),
                 repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 1px, transparent 1px, transparent 12px);
             border: 1px solid rgba(212, 175, 55, 0.48);
-            overflow: hidden
+            overflow: hidden;
+        }
+
+        /* Ebene 2 (z-index: 2): Schwarzer Briefbogen im Inneren mit Goldrahmen */
+        .env-letter-sheet {
+            position: absolute;
+            left: 5%;
+            bottom: 4%;
+            width: 90%;
+            height: 88%;
+            z-index: 2;
+            background: var(--paper-black);
+            border-radius: 3px;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.75);
+            padding: 18px 22px;
+            transform: translateY(0);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .env-letter-sheet::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            pointer-events: none;
+        }
+
+        /* Goldene Schriftlinien-Andeutung auf dem herausgleitenden Bogen */
+        .preview-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 10px;
+            opacity: 0.45;
+        }
+        .preview-lines span {
+            display: block;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-dark));
+            border-radius: 1px;
+        }
+
+        /* Ebene 3 (z-index: 3): Vordere schwarze Umschlagtasche mit Goldfiligran */
+        .env-pocket {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 4px;
+            overflow: hidden;
+            display: block;
+        }
+
+        /* Ebene 4 (z-index: 4): Obere schwarze Dreiecksklappe mit Goldprägung */
+        .env-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            z-index: 4;
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            /* Exakt bei 50% der 0.8s Rotation (= 90°) wechselt der z-index von 4 auf 1 */
+            transition:
+                transform 0.8s cubic-bezier(0.42, 0, 0.2, 1),
+                z-index 0s linear 0.4s;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+            display: block;
+        }
+
+        /* Ebene 5 (z-index: 5): Königsblaues Saphir-Wachssiegel mit geprägtem Schwert */
+        .wax-seal-trigger {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 94px;
+            height: 94px;
+            z-index: 5;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            outline: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wax-seal-trigger:hover:not(.is-breaking) {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .wax-seal-trigger:active:not(.is-breaking) {
+            transform: translate(-50%, -50%) scale(0.97);
+        }
+
+        .wax-seal-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8));
+            display: block;
+        }
+
+        /* Risslinie & zwei Wachshälften */
+        .seal-crack {
+            opacity: 0;
+            transition: opacity 0.18s ease-out;
+        }
+
+        .seal-half-left,
+        .seal-half-right {
+            transform-box: fill-box;
+            transition:
+                transform 0.48s cubic-bezier(0.25, 0.9, 0.3, 1),
+                opacity 0.42s ease-out 0.12s;
+        }
+
+        .seal-half-left {
+            transform-origin: 70% 55%;
+        }
+
+        .seal-half-right {
+            transform-origin: 30% 55%;
+        }
+
+        /* Zustand 1: Riss erscheint */
+        .wax-seal-trigger.show-crack .seal-crack {
+            opacity: 1;
+        }
+
+        /* Zustand 2: Wachs bricht in zwei Hälften auseinander */
+        .wax-seal-trigger.is-breaking {
+            pointer-events: none;
+        }
+
+        .wax-seal-trigger.is-breaking .seal-half-left {
+            transform: translate(-19px, 6px) rotate(-14deg);
+            opacity: 0;
+        }
+
+        .wax-seal-trigger.is-breaking .seal-half-right {
+            transform: translate(19px, 6px) rotate(14deg);
+            opacity: 0;
+        }
+
+        .wax-seal-trigger.is-breaking .seal-crack {
+            opacity: 0;
+        }
+
+        /* Zustand 3: Obere Klappe öffnet sich in 3D & wechselt hinter den Brief */
+        .envelope.is-opened .env-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.45));
+        }
+
+        /* Zustand 4: Brief gleitet sauber aus der vorderen Umschlagtasche nach oben */
+        .envelope.letter-rising .env-letter-sheet {
+            transform: translateY(-62%);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Zustand 5: Umschlag gleitet ruhig nach unten weg */
+        .envelope.is-dismissed {
+            transform: translateY(115px) scale(0.95);
+            opacity: 0;
+        }
+
+        /* Edler Hinweis in Gold-Kapitälchen unter dem Umschlag */
+        .seal-caption {
+            margin-top: 28px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            transition: opacity 0.45s ease;
+            user-select: none;
+            text-align: center;
+        }
+
+        /* =========================================================================
+           BÜHNE 2: SCHWARZER KALLIGRAFIE-BRIEF MIT GOLDVERZIERUNGEN
+           ========================================================================= */
+        .letter-viewport {
+            display: none;
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 720px;
+            padding: 26px 14px 56px 14px;
+            opacity: 0;
+            transform: translateY(24px) scale(0.985);
+            transition:
+                opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-viewport.is-visible {
+            display: block;
+        }
+
+        .letter-viewport.is-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .stationery-sheet {
+            position: relative;
+            width: 100%;
+            background-color: var(--paper-black);
+            background-image:
+                radial-gradient(ellipse at top center, rgba(212, 175, 55, 0.06), transparent 60%),
+                radial-gradient(ellipse at bottom center, rgba(212, 175, 55, 0.05), transparent 65%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.07'/%3E%3C/svg%3E");
+            border-radius: 4px;
+            padding: 18px 14px;
+            box-shadow:
+                0 30px 75px -10px rgba(0, 0, 0, 0.92),
+                0 0 45px -12px rgba(212, 175, 55, 0.18),
+                inset 0 0 50px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .letter-viewport {
+                padding: 44px 24px 68px 24px;
+            }
+            .stationery-sheet {
+                padding: 28px 30px;
+            }
+        }
+
+        /* Doppelter metallisch-goldener Haarlinienrahmen */
+        .stationery-border {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            padding: 36px 22px 42px 22px;
+        }
+
+        .stationery-border::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+        @media (min-width: 640px) {
+            .stationery-border {
+                padding: 52px 52px 56px 52px;
+            }
+        }
+
+        /* Barocke Gold-Eckornamente in allen vier Ecken */
+        .corner-flourish {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @media (min-width: 640px) {
+            .corner-flourish {
+                width: 74px;
+                height: 74px;
+            }
+        }
+
+        .corner-tl { top: 8px; left: 8px; }
+        .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+        /* Zentrales goldenes Schwert-Emblem als Wasserzeichen in der Mitte hinter dem Text */
+        .center-crest-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(320px, 74%);
+            height: min(320px, 74%);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.095;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-crest-watermark svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Inhaltsebene über dem Wasserzeichen */
+        .letter-content-layer {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Goldener Ziertrenner oben & unten */
+        .gold-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 22px auto;
+            opacity: 0.85;
+        }
+
+        .gold-divider-bottom {
+            margin: 28px auto 0 auto;
+        }
+
+        /* Datum oben rechts */
+        .letter-dateline {
+            font-family: 'Cinzel', serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+            text-align: right;
+            margin-bottom: 18px;
+            min-height: 1.2em;
+        }
+
+        /* Altmodische, geschwungene Kalligrafie-Anrede in Gold */
+        .letter-salutation {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            font-size: clamp(2.15rem, 6vw, 2.85rem);
+            line-height: 1.35;
+            color: var(--gold-light);
+            text-shadow: 0 1px 12px rgba(212, 175, 55, 0.22);
+            margin: 0 0 22px 0;
+        }
+
+        /* Kalligrafischer Fließtext in warmem Gold */
+        .letter-paragraph {
+            font-family: 'Alex Brush', cursive;
+            font-weight: 400;
+            font-size: clamp(1.42rem, 3.6vw, 1.72rem);
+            line-height: 1.85;
+            letter-spacing: 0.02em;
+            color: var(--gold-primary);
+            text-shadow: 0 1px 10px rgba(212, 175, 55, 0.14);
+            margin: 0 0 20px 0;
+        }
+
+        /* Leuchtender goldener Tinten-Cursor während des Schreibens */
+        .gold-ink-cursor::after {
+            content: '✦';
+            display: inline-block;
+            margin-left: 5px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.72em;
+            vertical-align: middle;
+            color: var(--gold-light);
+            text-shadow: 0 0 8px rgba(246, 224, 146, 0.85);
+            animation: goldSparkPulse 0.85s infinite ease-in-out;
+        }
+
+        @keyframes goldSparkPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        /* Grußformel & Unterschrift */
+        .letter-signoff {
+            margin-top: 30px;
+        }
+
+        .letter-closing {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(1.45rem, 3.6vw, 1.75rem);
+            line-height: 1.6;
+            color: var(--gold-primary);
+            margin: 0 0 6px 0;
+        }
+
+        .letter-signature {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            font-size: clamp(2.1rem, 5.5vw, 2.75rem);
+            color: var(--gold-light);
+            text-shadow: 0 1px 14px rgba(212, 175, 55, 0.28);
+            margin: 0;
+        }
+
+        /* Dezente Steuerungs-Links am unteren Rand */
+        .controls-wrapper {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .controls-wrapper.is-shown {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gold-action-link {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .gold-action-link:hover {
+            color: var(--gold-light);
+            border-bottom-color: rgba(246, 224, 146, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ruhige, edle Obsidian-Textur -->
+    <div class="obsidian-grain" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         BÜHNE 1: SCHWARZER BRIEFUMSCHLAG MIT GOLDVERZIERUNG & BLAUEM WACHSSIEGEL
+         ===================================================================== -->
+    <main id="envelopeStage" class="stage" aria-label="Verschlossener schwarzer Briefumschlag">
+        <div class="envelope-perspective">
+            <div id="envelope" class="envelope">
+
+                <!-- Ebene 1 (z-index: 1): Rückwand & nachtblaues Innenfutter -->
+                <div class="env-back"></div>
+
+                <!-- Ebene 2 (z-index: 2): Schwarzer Briefbogen mit Goldrahmen im Inneren -->
+                <div class="env-letter-sheet" aria-hidden="true">
+                    <div class="preview-lines">
+                        <span style="width: 34%; margin-left: auto;"></span>
+                        <span style="width: 48%; margin-top: 6px;"></span>
+                        <span style="width: 96%;"></span>
+                        <span style="width: 92%;"></span>
+                        <span style="width: 88%;"></span>
+                        <span style="width: 64%;"></span>
+                    </div>
+                </div>
+
+                <!-- Ebene 3 (z-index: 3): Vordere schwarze Umschlagtasche mit Goldfiligran -->
+                <svg class="env-pocket" viewBox="0 0 440 290" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <!-- Metallische Goldfolie -->
+                        <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#9e7b22"/>
+                            <stop offset="35%" stop-color="#f5dc8c"/>
+                            <stop offset="68%" stop-color="#c99e32"/>
+                            <stop offset="100%" stop-color="#f6e092"/>
+                        </linearGradient>
+
+                        <linearGradient id="blackPocketLeft" x1="0%" y1="0%" x2="100%" y2="50%">
+                            <stop offset="0%" stop-color="#18161c"/>
+                            <stop offset="100%" stop-color="#111014"/>
+                        </linearGradient>
+                        <linearGradient id="blackPocketRight" x1="100%" y1="0%" x2="0%" y2="50%">
+                            <stop offset="0%" stop-color="#17151b"/>
+                            <stop offset="100%" stop-color="#100f13"/>
+                        </linearGradient>
+                        <linearGradient id="blackPocketBottom" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#16141a"/>
+                            <stop offset="78%" stop-color="#121115"/>
+                            <stop offset="100%" stop-color="#0c0b0e"/>
+                        </linearGradient>
+                        <filter id="blackFoldShadow" x="-10%" y="-10%" width="120%" height="120%">
+                            <feDropShadow dx="0" dy="-3" stdDeviation="4" flood-color="#000000" flood-opacity="0.75"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Linke schwarze Lasche -->
+                    <polygon points="0,0 226,150 0,290" fill="url(#blackPocketLeft)" stroke="#3a3019" stroke-width="0.9"/>
+                    <!-- Rechte schwarze Lasche -->
+                    <polygon points="440,0 214,150 440,290" fill="url(#blackPocketRight)" stroke="#3a3019" stroke-width="0.9"/>
+                    <!-- Untere schwarze Tasche mit feiner Goldkante -->
+                    <polygon points="0,290 220,134 440,290" fill="url(#blackPocketBottom)" stroke="url(#goldFoilGrad)" stroke-width="0.85" filter="url(#blackFoldShadow)"/>
+
+                    <!-- Feine innere Goldlinie auf der unteren Tasche -->
+                    <polyline points="18,283 220,143 422,283" fill="none" stroke="url(#goldFoilGrad)" stroke-width="0.65" opacity="0.65"/>
+
+                    <!-- Barocke Gold-Eckverzierungen unten links & unten rechts auf dem Umschlag -->
+                    <g fill="none" stroke="url(#goldFoilGrad)" stroke-width="1.15" stroke-linecap="round" opacity="0.88">
+                        <!-- Unten links -->
+                        <path d="M 12,242 L 12,278 L 52,278"/>
+                        <path d="M 16,254 C 24,254 28,262 24,268 C 20,273 30,276 38,271"/>
+                        <circle cx="17" cy="273" r="1.5" fill="url(#goldFoilGrad)"/>
+                        <!-- Unten rechts -->
+                        <path d="M 428,242 L 428,278 L 388,278"/>
+                        <path d="M 424,254 C 416,254 412,262 416,268 C 420,273 410,276 402,271"/>
+                        <circle cx="423" cy="273" r="1.5" fill="url(#goldFoilGrad)"/>
+                    </g>
+                </svg>
+
+                <!-- Ebene 4 (z-index: 4 -> wechselt bei 90° auf 1): Obere schwarze Klappe mit Goldranken -->
+                <svg class="env-top-flap" viewBox="0 0 440 168" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="blackTopFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#19171e"/>
+                            <stop offset="65%" stop-color="#141317"/>
+                            <stop offset="100%" stop-color="#0f0e12"/>
+                        </linearGradient>
+                        <linearGradient id="flapGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#9e7b22"/>
+                            <stop offset="40%" stop-color="#f5dc8c"/>
+                            <stop offset="75%" stop-color="#c99e32"/>
+                            <stop offset="100%" stop-color="#f6e092"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Schwarze Dreiecksklappe mit metallischer Goldkante -->
+                    <polygon points="0,0 440,0 220,166" fill="url(#blackTopFlapGrad)" stroke="url(#flapGoldFoil)" stroke-width="1.15"/>
+                    <!-- Doppelte Gold-Haarlinie entlang der Klappenkante -->
+                    <polyline points="14,7 220,157 426,7" fill="none" stroke="url(#flapGoldFoil)" stroke-width="0.7" opacity="0.75"/>
+
+                    <!-- Goldene botanische Filigran-Ranken links & rechts auf der Klappe -->
+                    <g fill="none" stroke="url(#flapGoldFoil)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+                        <!-- Linke Goldranke -->
+                        <path d="M 38,15 C 82,37 128,70 174,109"/>
+                        <path d="M 66,30 C 60,20 50,17 43,19 C 49,25 58,29 66,30 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 94,48 C 102,38 112,36 118,40 C 110,45 102,48 94,48 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 118,66 C 110,57 100,55 93,58 C 100,63 109,66 118,66 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 142,84 C 150,75 160,74 166,78 C 158,82 150,84 142,84 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 162,100 C 154,93 145,92 139,95 C 146,99 154,101 162,100 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+
+                        <!-- Rechte Goldranke (gespiegelt) -->
+                        <path d="M 402,15 C 358,37 312,70 266,109"/>
+                        <path d="M 374,30 C 380,20 390,17 397,19 C 391,25 382,29 374,30 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 346,48 C 338,38 328,36 322,40 C 330,45 338,48 346,48 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 322,66 C 330,57 340,55 347,58 C 340,63 331,66 322,66 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 298,84 C 290,75 280,74 274,78 C 282,82 290,84 298,84 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                        <path d="M 278,100 C 286,93 295,92 301,95 C 294,99 286,101 278,100 Z" fill="url(#flapGoldFoil)" fill-opacity="0.25"/>
+                    </g>
+                </svg>
+
+                <!-- Ebene 5 (z-index: 5): Königsblaues Saphir-Wachssiegel mit geprägtem Schwert -->
+                <button id="waxSealBtn" class="wax-seal-trigger" type="button" aria-label="Wachssiegel brechen und Brief öffnen">
+                    <svg class="wax-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Königsblauer Saphir-Wachsverlauf -->
+                            <radialGradient id="royalWaxBody" cx="38%" cy="30%" r="68%">
+                                <stop offset="0%" stop-color="#386bc0"/>
+                                <stop offset="45%" stop-color="#193b75"/>
+                                <stop offset="85%" stop-color="#10254a"/>
+                                <stop offset="100%" stop-color="#08142b"/>
+                            </radialGradient>
+
+                            <!-- Lichtkante des vertieften Stempelrings -->
+                            <linearGradient id="stampRingBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8bb2ed" stop-opacity="0.9"/>
+                                <stop offset="50%" stop-color="#1a3a6c" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#061021" stop-opacity="0.95"/>
+                            </linearGradient>
+
+                            <!-- Relief-Verlauf für das geprägte Schwert im Wachs -->
+                            <linearGradient id="swordRelief" x1="20%" y1="15%" x2="80%" y2="85%">
+                                <stop offset="0%" stop-color="#d4e6ff"/>
+                                <stop offset="50%" stop-color="#7aa4e6"/>
+                                <stop offset="100%" stop-color="#274b85"/>
+                            </linearGradient>
+
+                            <!-- Exakte Clip-Pfade entlang der organischen Bruchlinie -->
+                            <clipPath id="clipLeftWax">
+                                <path d="M 0,0 L 61,0 L 58,18 L 63,34 L 56,52 L 62,69 L 57,87 L 61,104 L 59,120 L 0,120 Z"/>
+                            </clipPath>
+                            <clipPath id="clipRightWax">
+                                <path d="M 120,0 L 61,0 L 58,18 L 63,34 L 56,52 L 62,69 L 57,87 L 61,104 L 59,120 L 120,120 Z"/>
+                            </clipPath>
+
+                            <!-- Das komplette Wachssiegel als wiederverwendbare SVG-Gruppe -->
+                            <g id="completeSealArtwork">
+                                <!-- Organisch geformter Wachsrand -->
+                                <path d="M60,6 C71,5 81,9 90,14 C99,19 108,26 112,36 C116,46 115,57 114,68 C113,79 109,90 101,98 C93,106 82,111 71,113 C60,115 48,115 38,110 C28,105 18,98 12,88 C6,78 6,66 7,54 C8,42 11,30 19,21 C27,12 38,8 49,6 C53,5 56,6 60,6 Z"
+                                      fill="url(#royalWaxBody)"/>
+
+                                <!-- Wachs-Glanzlichter -->
+                                <path d="M23,23 C35,11 52,8 69,10" fill="none" stroke="#8ab2f0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M97,94 C86,105 70,110 53,109" fill="none" stroke="#060f1f" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+
+                                <!-- Eingedrückter Stempel-Doppelring -->
+                                <circle cx="60" cy="60" r="41" fill="none" stroke="url(#stampRingBevel)" stroke-width="3"/>
+                                <circle cx="60" cy="60" r="37.2" fill="none" stroke="#0a1833" stroke-width="1.1" opacity="0.8"/>
+
+                                <!-- Detailreiches geprägtes Vector-Schwert -->
+                                <g transform="translate(60, 60)">
+                                    <!-- Klinge -->
+                                    <path d="M 0,-29 L 4.4,-20 L 5.2,11 L -5.2,11 L -4.4,-20 Z"
+                                          fill="url(#swordRelief)" stroke="#0d2144" stroke-width="0.9" stroke-linejoin="round"/>
+                                    <!-- Mittelgrat / Hohlkehle der Klinge -->
+                                    <line x1="0" y1="-24" x2="0" y2="10" stroke="#e2eeff" stroke-width="1.15" stroke-linecap="round" opacity="0.85"/>
+                                    <!-- Parierstange -->
+                                    <path d="M -15,9.5 C -11,11.2 -5,11.5 0,11.5 C 5,11.5 11,11.2 15,9.5 L 14,13.5 C 9,14.2 5,14.2 0,14.2 C -5,14.2 -9,14.2 -14,13.5 Z"
+                                          fill="url(#swordRelief)" stroke="#0d2144" stroke-width="0.9" stroke-linejoin="round"/>
+                                    <!-- Zier-Raute in der Mitte der Parierstange -->
+                                    <polygon points="0,9.5 3.4,12.8 0,16 -3.4,12.8"
+                                             fill="#d8e7ff" stroke="#0d2144" stroke-width="0.8"/>
+                                    <!-- Griff -->
+                                    <path d="M -2.5,14.2 L 2.5,14.2 L 2.1,24 L -2.1,24 Z"
+                                          fill="url(#swordRelief)" stroke="#0d2144" stroke-width="0.85"/>
+                                    <!-- Griff-Wicklung -->
+                                    <line x1="-2.2" y1="17.2" x2="2.2" y2="18.2" stroke="#0d2144" stroke-width="0.95"/>
+                                    <line x1="-2.1" y1="20.4" x2="2.1" y2="21.4" stroke="#0d2144" stroke-width="0.95"/>
+                                    <!-- Knauf -->
+                                    <polygon points="0,23.5 4.2,27.2 0,31 -4.2,27.2"
+                                             fill="url(#swordRelief)" stroke="#0d2144" stroke-width="0.9" stroke-linejoin="round"/>
+                                </g>
+                            </g>
+                        </defs>
+
+                        <!-- Linke Wachshälfte -->
+                        <g class="seal-half-left" clip-path="url(#clipLeftWax)">
+                            <use href="#completeSealArtwork"/>
+                            <polyline points="61,6 58,18 63,34 56,52 62,69 57,87 61,104 59,114"
+                                      fill="none" stroke="#7da6e8" stroke-width="1.2" opacity="0.8"/>
+                        </g>
+
+                        <!-- Rechte Wachshälfte -->
+                        <g class="seal-half-right" clip-path="url(#clipRightWax)">
+                            <use href="#completeSealArtwork"/>
+                            <polyline points="61,6 58,18 63,34 56,52 62,69 57,87 61,104 59,114"
+                                      fill="none" stroke="#060e1c" stroke-width="1.3" opacity="0.85"/>
+                        </g>
+
+                        <!-- Feiner Riss beim Antippen -->
+                        <polyline class="seal-crack"
+                                  points="61,7 58,18 63,34 56,52 62,69 57,87 61,104 59,113"
+                                  fill="none" stroke="#040a14" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+        <p id="sealCaption" class="seal-caption">Tippe auf das Wachssiegel, um den Brief zu öffnen</p>
+    </main>
+
+    <!-- =====================================================================
+         BÜHNE 2: SCHWARZER LUXUS-BRIEF MIT GOLDORNAMENTEN & KALLIGRAFIE
+         ===================================================================== -->
+    <section id="letterViewport" class="letter-viewport" aria-label="Geburtstagsbrief">
+        <article class="stationery-sheet">
+            <div class="stationery-border">
+
+                <!-- Vier barocke Gold-Eckverzierungen -->
+                <svg class="corner-flourish corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M4,58 L4,4 L58,4" stroke="#d4af37" stroke-width="1.3"/>
+                    <path d="M10,46 C10,22 22,10 46,10" stroke="#f5dc8c" stroke-width="0.9" opacity="0.85"/>
+                    <path d="M14,34 C22,34 26,26 20,20 C15,15 26,12 34,16" stroke="#d4af37" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M4,24 C12,24 16,18 14,12" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M24,4 C24,12 18,16 12,14" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <circle cx="15" cy="15" r="2" fill="#f6e092"/>
+                </svg>
+
+                <svg class="corner-flourish corner-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M4,58 L4,4 L58,4" stroke="#d4af37" stroke-width="1.3"/>
+                    <path d="M10,46 C10,22 22,10 46,10" stroke="#f5dc8c" stroke-width="0.9" opacity="0.85"/>
+                    <path d="M14,34 C22,34 26,26 20,20 C15,15 26,12 34,16" stroke="#d4af37" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M4,24 C12,24 16,18 14,12" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M24,4 C24,12 18,16 12,14" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <circle cx="15" cy="15" r="2" fill="#f6e092"/>
+                </svg>
+
+                <svg class="corner-flourish corner-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M4,58 L4,4 L58,4" stroke="#d4af37" stroke-width="1.3"/>
+                    <path d="M10,46 C10,22 22,10 46,10" stroke="#f5dc8c" stroke-width="0.9" opacity="0.85"/>
+                    <path d="M14,34 C22,34 26,26 20,20 C15,15 26,12 34,16" stroke="#d4af37" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M4,24 C12,24 16,18 14,12" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M24,4 C24,12 18,16 12,14" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <circle cx="15" cy="15" r="2" fill="#f6e092"/>
+                </svg>
+
+                <svg class="corner-flourish corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M4,58 L4,4 L58,4" stroke="#d4af37" stroke-width="1.3"/>
+                    <path d="M10,46 C10,22 22,10 46,10" stroke="#f5dc8c" stroke-width="0.9" opacity="0.85"/>
+                    <path d="M14,34 C22,34 26,26 20,20 C15,15 26,12 34,16" stroke="#d4af37" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M4,24 C12,24 16,18 14,12" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M24,4 C24,12 18,16 12,14" stroke="#c99e32" stroke-width="0.9" stroke-linecap="round"/>
+                    <circle cx="15" cy="15" r="2" fill="#f6e092"/>
+                </svg>
+
+                <!-- Zentrales goldenes Schwert-Emblem als Wasserzeichen in der Mitte des Briefes -->
+                <div class="center-crest-watermark" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#d4af37" stroke-width="1.1"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#f5dc8c" stroke-width="0.7" stroke-dasharray="3 3"/>
+                        <g transform="translate(60, 60) scale(1.25)" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 0,-29 L 4.4,-20 L 5.2,11 L -5.2,11 L -4.4,-20 Z"/>
+                            <line x1="0" y1="-24" x2="0" y2="10"/>
+                            <path d="M -15,9.5 C -11,11.2 -5,11.5 0,11.5 C 5,11.5 11,11.2 15,9.5 L 14,13.5 C 9,14.2 5,14.2 0,14.2 C -5,14.2 -9,14.2 -14,13.5 Z"/>
+                            <polygon points="0,9.5 3.4,12.8 0,16 -3.4,12.8" fill="#d4af37"/>
+                            <path d="M -2.5,14.2 L 2.5,14.2 L 2.1,24 L -2.1,24 Z"/>
+                            <polygon points="0,23.5 4.2,27.2 0,31 -4.2,27.2" fill="#d4af37"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Textebene -->
+                <div class="letter-content-layer">
+
+                    <!-- Oberes goldenes Zierornament -->
+                    <div class="gold-divider" aria-hidden="true">
+                        <svg width="210" height="22" viewBox="0 0 210 22" fill="none">
+                            <line x1="10" y1="11" x2="82" y2="11" stroke="#c99e32" stroke-width="0.85"/>
+                            <line x1="128" y1="11" x2="200" y2="11" stroke="#c99e32" stroke-width="0.85"/>
+                            <path d="M90,11 C95,5 100,5 105,11 C110,17 115,17 120,11" stroke="#f5dc8c" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M90,11 C95,17 100,17 105,11 C110,5 115,5 120,11" stroke="#d4af37" stroke-width="1.1" stroke-linecap="round"/>
+                            <circle cx="105" cy="11" r="2.2" fill="#f6e092"/>
+                        </svg>
+                    </div>
+
+                    <!-- Datum oben rechts -->
+                    <div id="letterDateline" class="letter-dateline"></div>
+
+                    <!-- Hier erscheinen Anrede und Absätze in goldener Kalligrafie -->
+                    <div id="letterBody"></div>
+
+                    <!-- Grußformel & Unterschrift -->
+                    <div class="letter-signoff">
+                        <p id="letterClosing" class="letter-closing"></p>
+                        <p id="letterSignature" class="letter-signature"></p>
+                    </div>
+
+                    <!-- Unteres goldenes Zierornament -->
+                    <div class="gold-divider gold-divider-bottom" aria-hidden="true">
+                        <svg width="180" height="18" viewBox="0 0 180 18" fill="none">
+                            <line x1="12" y1="9" x2="74" y2="9" stroke="#c99e32" stroke-width="0.8"/>
+                            <line x1="106" y1="9" x2="168" y2="9" stroke="#c99e32" stroke-width="0.8"/>
+                            <polygon points="90,3 96,9 90,15 84,9" stroke="#f5dc8c" stroke-width="1" fill="none"/>
+                            <circle cx="90" cy="9" r="1.6" fill="#f6e092"/>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+        </article>
+
+        <!-- Dezente Steuerungs-Links am unteren Rand -->
+        <div id="controlsWrapper" class="controls-wrapper">
+            <button id="instantBtn" class="gold-action-link" type="button">Sofort anzeigen</button>
+            <button id="replayBtn" class="gold-action-link" type="button">Erneut lesen</button>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * =========================================================================
+         * GEBURTSTAGSTEXT FÜR PAPA
+         * =========================================================================
+         */
+        const LETTER_DATA = {
+            dateline: "Dezember 2026",
+            greeting: "Lieber Papa,",
+            paragraphs: [
+                "zu deinem Geburtstag wünsche ich dir von ganzem Herzen alles erdenklich Gute, vor allem viel Gesundheit, echtes Glück und unzählige Momente voller Freude im neuen Lebensjahr.",
+                "Man sagt es im Alltag viel zu selten, aber ich bin dir unendlich dankbar für alles, was du jeden Tag für uns tust. Für deine Kraft, deinen Rückhalt und dafür, dass man sich immer blind auf dich verlassen kann.",
+                "Ich wünsche dir, dass dich Gesundheit, Glück und Freude auf jedem deiner Wege begleiten, dass du öfter bewusst durchatmen kannst und dir selbst genau die Ruhe und Zeit schenkst, die du dir so sehr verdient hast.",
+                "Genieß deinen Tag heute in vollen Zügen und lass dich ordentlich feiern. Ich bin stolz darauf, dein Sohn zu sein, und freue mich auf viele weitere gemeinsame Jahre, gute Gespräche und schöne Erlebnisse mit dir!"
+            ],
+            closing: "Alles Gute zum Geburtstag,",
+            signature: "Dein Steven"
+        };
+
+        /**
+         * =========================================================================
+         * CHOREOGRAFIE & GOLDENE KALLIGRAFIE-ANIMATION
+         * =========================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelopeStage = document.getElementById('envelopeStage');
+            const envelope = document.getElementById('envelope');
+            const waxSealBtn = document.getElementById('waxSealBtn');
+            const sealCaption = document.getElementById('sealCaption');
+
+            const letterViewport = document.getElementById('letterViewport');
+            const letterDateline = document.getElementById('letterDateline');
+            const letterBody = document.getElementById('letterBody');
+            const letterClosing = document.getElementById('letterClosing');
+            const letterSignature = document.getElementById('letterSignature');
+            const controlsWrapper = document.getElementById('controlsWrapper');
+            const instantBtn = document.getElementById('instantBtn');
+            const replayBtn = document.getElementById('replayBtn');
+
+            let isAnimating = false;
+            let animationRunId = 0;
+
+            const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+            // Startet die Öffnungs-Choreografie
+            async function openEnvelopeSequence() {
+                if (isAnimating) return;
+                isAnimating = true;
+                const currentRun = ++animationRunId;
+
+                // Schritt 1: Riss erscheint, dann bricht das blaue Wachssiegel in zwei Hälften
+                sealCaption.style.opacity = '0';
+                waxSealBtn.classList.add('show-crack');
+                await sleep(220);
+                if (currentRun !== animationRunId) return;
+
+                waxSealBtn.classList.add('is-breaking');
+                await sleep(240);
+                if (currentRun !== animationRunId) return;
+
+                // Schritt 2: Obere schwarze Klappe klappt in 3D auf (z-index wechselt bei 90°)
+                envelope.classList.add('is-opened');
+                await sleep(650);
+                if (currentRun !== animationRunId) return;
+
+                // Schritt 3: Schwarzer Brief gleitet aus der Tasche nach oben
+                envelope.classList.add('letter-rising');
+                await sleep(720);
+                if (currentRun !== animationRunId) return;
+
+                // Schritt 4: Umschlag gleitet nach unten weg, Briefbogen erscheint
+                envelope.classList.add('is-dismissed');
+                envelopeStage.style.opacity = '0';
+                await sleep(580);
+                if (currentRun !== animationRunId) return;
+
+                envelopeStage.style.display = 'none';
+                document.body.style.justifyContent = 'flex-start';
+
+                letterViewport.classList.add('is-visible');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        letterViewport.classList.add('is-active');
+                    });
+                });
+
+                // Zeigt den "Sofort anzeigen"-Button dezent an
+                instantBtn.style.display = 'inline-block';
+                controlsWrapper.classList.add('is-shown');
+
+                await sleep(600);
+                if (currentRun !== animationRunId) return;
+
+                // Kalligrafie-Schreibanimation
+                await writeLetterContent(currentRun);
+            }
+
+            // Schreibt ein einzelnes Element Zeichen für Zeichen in Gold
+            async function typeText(element, text, baseDelay, runId, keepCursorAtEnd = false) {
+                element.classList.add('gold-ink-cursor');
+
+                for (let i = 0; i < text.length; i++) {
+                    if (runId !== animationRunId) return;
+
+                    const char = text.charAt(i);
+                    element.textContent += char;
+
+                    // Sanftes Mitscrollen auf kleineren Bildschirmen
+                    if (i % 20 === 0) {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.bottom > window.innerHeight - 80) {
+                            window.scrollBy({ top: 52, behavior: 'smooth' });
+                        }
+                    }
+
+                    let delay = baseDelay + (Math.random() * 14 - 7);
+                    if (char === '.' || char === '!' || char === '?') {
+                        delay += 290;
+                    } else if (char === ',' || char === '–' || char === ';') {
+                        delay += 145;
+                    }
+
+                    await sleep(Math.max(14, delay));
+                }
+
+                if (!keepCursorAtEnd) {
+                    element.classList.remove('gold-ink-cursor');
+                }
+            }
+
+            // Steuert den gesamten Schreibvorgang des Briefes
+            async function writeLetterContent(runId) {
+                if (LETTER_DATA.dateline) {
+                    await typeText(letterDateline, LETTER_DATA.dateline, 34, runId);
+                    await sleep(220);
+                }
+
+                const salutationEl = document.createElement('h1');
+                salutationEl.className = 'letter-salutation';
+                letterBody.appendChild(salutationEl);
+                await typeText(salutationEl, LETTER_DATA.greeting, 44, runId);
+                await sleep(300);
+
+                for (let i = 0; i < LETTER_DATA.paragraphs.length; i++) {
+                    if (runId !== animationRunId) return;
+                    const pEl = document.createElement('p');
+                    pEl.className = 'letter-paragraph';
+                    letterBody.appendChild(pEl);
+
+                    await typeText(pEl, LETTER_DATA.paragraphs[i], 28, runId);
+                    await sleep(340);
+                }
+
+                if (runId !== animationRunId) return;
+                await typeText(letterClosing, LETTER_DATA.closing, 34, runId);
+                await sleep(220);
+
+                if (runId !== animationRunId) return;
+                await typeText(letterSignature, LETTER_DATA.signature, 46, runId, true);
+                await sleep(850);
+                if (runId !== animationRunId) return;
+
+                letterSignature.classList.remove('gold-ink-cursor');
+                instantBtn.style.display = 'none';
+                isAnimating = false;
+            }
+
+            // Zeigt den gesamten Brief sofort ohne Wartezeit an
+            function showInstantLetter() {
+                animationRunId++;
+                isAnimating = false;
+
+                letterDateline.textContent = LETTER_DATA.dateline || '';
+                letterDateline.classList.remove('gold-ink-cursor');
+
+                letterBody.innerHTML = '';
+                const salutationEl = document.createElement('h1');
+                salutationEl.className = 'letter-salutation';
+                salutationEl.textContent = LETTER_DATA.greeting;
+                letterBody.appendChild(salutationEl);
+
+                LETTER_DATA.paragraphs.forEach(text => {
+                    const pEl = document.createElement('p');
+                    pEl.className = 'letter-paragraph';
+                    pEl.textContent = text;
+                    letterBody.appendChild(pEl);
+                });
+
+                letterClosing.textContent = LETTER_DATA.closing;
+                letterClosing.classList.remove('gold-ink-cursor');
+                letterSignature.textContent = LETTER_DATA.signature;
+                letterSignature.classList.remove('gold-ink-cursor');
+
+                instantBtn.style.display = 'none';
+            }
+
+            // Setzt die gesamte Szene sauber auf Anfang zurück
+            function resetExperience() {
+                animationRunId++;
+                isAnimating = false;
+
+                letterViewport.classList.remove('is-active', 'is-visible');
+                letterDateline.textContent = '';
+                letterDateline.classList.remove('gold-ink-cursor');
+                letterBody.innerHTML = '';
+                letterClosing.textContent = '';
+                letterClosing.classList.remove('gold-ink-cursor');
+                letterSignature.textContent = '';
+                letterSignature.classList.remove('gold-ink-cursor');
+                controlsWrapper.classList.remove('is-shown');
+
+                envelope.classList.remove('is-dismissed', 'letter-rising', 'is-opened');
+                waxSealBtn.classList.remove('is-breaking', 'show-crack');
+                sealCaption.style.opacity = '1';
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                document.body.style.justifyContent = 'center';
+                envelopeStage.style.display = 'flex';
+
+                requestAnimationFrame(() => {
+                    envelopeStage.style.opacity = '1';
+                });
+            }
+
+            waxSealBtn.addEventListener('click', openEnvelopeSequence);
+            instantBtn.addEventListener('click', showInstantLetter);
+            replayBtn.addEventListener('click', resetExperience);
+        });
+    </script>
+</body>
+</html>
